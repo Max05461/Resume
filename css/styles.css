@@ -1,0 +1,138 @@
+/* ===== Base ===== */
+html { scroll-behavior: smooth; }
+body {
+  padding-top: 64px;      /* กันชนให้เนื้อหาไม่ชน navbar fixed-top */
+  color: #111;
+}
+
+/* ===== Navbar (CSS-only Toggle) ===== */
+.navbar-wrap { background:#fff; border-bottom:1px solid #eaeaea; }
+.nav-toggle { display:none; }     /* ซ่อน checkbox */
+
+.nav-toggle-btn {
+  width:36px; height:28px; display:none; cursor:pointer; position:relative;
+}
+.nav-toggle-btn span {
+  position:absolute; left:0; right:0; height:3px; background:#111;
+  border-radius:2px; transition:transform .25s ease, top .25s ease, opacity .25s ease;
+}
+.nav-toggle-btn span:nth-child(1){ top:4px; }
+.nav-toggle-btn span:nth-child(2){ top:12px; }
+.nav-toggle-btn span:nth-child(3){ top:20px; }
+
+.nav-links { display:flex; gap:1rem; }
+.nav-links .nav-link { text-decoration:none; color:#111; padding:.25rem .5rem; }
+.nav-links .nav-link:hover { color:#0d6efd; }
+
+/* Hamburger on small screens */
+@media (max-width: 991.98px) {
+  .nav-toggle-btn { display:block; }
+  .nav-links {
+    position:absolute; top:64px; right:0; left:0; display:none; flex-direction:column; gap:0;
+    background:#fff; border-bottom:1px solid #eaeaea; padding:.5rem 1rem 1rem;
+  }
+  .nav-links li + li { margin-top:.25rem; }
+
+  .nav-toggle:checked ~ .nav-links { display:flex; }
+  .nav-toggle:checked + .nav-toggle-btn span:nth-child(1){ top:12px; transform:rotate(45deg); }
+  .nav-toggle:checked + .nav-toggle-btn span:nth-child(2){ opacity:0; }
+  .nav-toggle:checked + .nav-toggle-btn span:nth-child(3){ top:12px; transform:rotate(-45deg); }
+}
+
+/* ===== Hero ===== */
+.section-hero { padding:32px 0 0; }
+.hero-photo {
+  width:220px; height:220px; object-fit:cover; border-radius:50%;
+  box-shadow:0 6px 24px rgba(0,0,0,.05);
+}
+
+/* ===== Sections ===== */
+.section-block { padding:56px 0; }
+.section-title { font-weight:700; margin-bottom:16px; }
+
+/* ===== Experience ===== */
+.exp-item + .exp-item { margin-top:1.25rem; }
+
+/* ===== Contact ===== */
+.contact-list { margin-left:1.25rem; } /* คงรูปแบบ ordered list */
+.contact-list li { margin-bottom:.5rem; }
+
+.email-w-img { display:inline-flex; align-items:center; gap:.25rem; }
+.at-img { height:1em; width:auto; vertical-align:-2px; user-select:none; }
+
+.contact-ico { font-size:1.1rem; line-height:1.2; color:#0d6efd; margin-top:.2rem; }
+
+.github-inline {
+  color:#6c757d; text-decoration:none; border-bottom:1px dotted #adb5bd;
+}
+.github-inline:hover { color:#0d6efd; border-color:#0d6efd; }
+
+.contact-sep { margin:.75rem 0 1rem; opacity:.25; }
+
+.contact-cta { margin-bottom:.25rem; }
+.github-btn {
+  border-radius:.6rem; padding:.6rem 1rem;
+  box-shadow:0 6px 16px rgba(13,110,253,.15);
+}
+.github-btn:active { transform:translateY(1px); }
+
+/* ===== Footer ===== */
+footer { background:#fff; }
+
+body {
+  background-color: #0b0b12;
+  color: #eaeaea;
+}
+.navbar-wrap {
+  background: #1c1c26;
+  border-bottom: 1px solid #6a3df0;
+}
+.section-title {
+  color: #6a3df0;
+}
+.github-btn {
+  background-color: #6a3df0;
+  border: none;
+  color: #fff;
+}
+.github-btn:hover {
+  background-color: #5a2de0;
+}
+footer {
+  background: #1c1c26;
+  color: #aaa;
+}
+
+/* ---- Dark Navbar Fix (override) ---- */
+.navbar-wrap{
+  background:#1c1c26;                 /* พื้นหลังดาร์ก */
+  border-bottom:1px solid #6a3df0;    /* เส้นขอบม่วง */
+  box-shadow:0 2px 12px rgba(0,0,0,.25);
+}
+
+/* แบรนด์ */
+.navbar-brand{ color:#ffffff !important; }
+.navbar-brand:hover{ color:#eaeaea !important; }
+
+/* ลิงก์เมนูบนเดสก์ท็อป */
+.nav-links .nav-link{
+  color:#eaeaea !important;           /* ตัวอักษรสว่าง */
+  opacity:.9;
+}
+.nav-links .nav-link:hover,
+.nav-links .nav-link:focus{
+  color:#b9a6ff !important;           /* โทนม่วงอ่อนเวลา hover */
+  opacity:1;
+  text-decoration:none;
+}
+
+/* ปุ่ม hamburger (เส้น 3 ขีด) */
+.nav-toggle-btn span{ background:#eaeaea; }
+
+/* เมนูตอนย่อจอ (mobile) */
+@media (max-width:991.98px){
+  .nav-links{
+    background:#1c1c26;               /* ให้กล่องเมนูดาร์กเหมือนกัน */
+    border-bottom:1px solid #2a2740;
+  }
+}
